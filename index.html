@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GCTU Campus Lost and Found Portal for students and staff at Tesano and Abeka campuses.">
+  <title>GCTU Campus Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">GCTU</span>
+        <div>
+          <h1>Campus Lost &amp; Found</h1>
+          <p class="tagline">Tesano &amp; Abeka Student Recovery Portal</p>
+        </div>
+      </div>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#browse-section">Browse Items</a></li>
+          <li><a href="#report-section">Report an Item</a></li>
+          <li><a href="#about-section">How It Works</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Summary Banner -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h2>Lost Something on Campus? Let’s Help You Find It.</h2>
+      <p>Report missing ID cards, laptops, keys, or bags, or post items you found around GCTU lecture halls, library, and hostels.</p>
+      <div class="stats-bar" aria-live="polite">
+        <div class="stat-box">
+          <span id="total-count" class="stat-number">0</span>
+          <span class="stat-label">Total Reports</span>
+        </div>
+        <div class="stat-box">
+          <span id="lost-count" class="stat-number">0</span>
+          <span class="stat-label">Lost Items</span>
+        </div>
+        <div class="stat-box">
+          <span id="found-count" class="stat-number">0</span>
+          <span class="stat-label">Found Items</span>
+        </div>
+        <div class="stat-box">
+          <span id="resolved-count" class="stat-number">0</span>
+          <span class="stat-label">Claimed / Returned</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-layout">
+
+    <!-- Left/Top: Browse & Filter Items -->
+    <section id="browse-section" class="card-panel" aria-labelledby="browse-heading">
+      <div class="section-header">
+        <h2 id="browse-heading">Reported Items</h2>
+        <button type="button" id="reset-demo-btn" class="btn-secondary btn-small" title="Restore sample campus items">Reset Sample Data</button>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="search-input">Search Keyword</label>
+          <input type="text" id="search-input" placeholder="e.g., Student ID, Charger, Library...">
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-type">Report Type</label>
+          <select id="filter-type">
+            <option value="all">All Reports</option>
+            <option value="Lost">Lost Only</option>
+            <option value="Found">Found Only</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="all">All Categories</option>
+            <option value="ID & Cards">ID &amp; Cards</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Books & Notes">Books &amp; Notes</option>
+            <option value="Bags & Keys">Bags &amp; Keys</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Items Grid -->
+      <div id="items-grid" class="items-grid" aria-live="polite">
+        <!-- JavaScript renders item cards here -->
+      </div>
+    </section>
+
+    <!-- Right/Bottom: Report Lost or Found Item Form -->
+    <aside id="report-section" class="card-panel" aria-labelledby="report-heading">
+      <h2 id="report-heading">Post a Lost or Found Item</h2>
+      <p class="form-intro">Fill out the details below. All fields marked with * are required.</p>
+
+      <form id="report-form" novalidate>
+        <div class="form-group">
+          <label for="report-type">Status *</label>
+          <select id="report-type" name="reportType" required>
+            <option value="Lost">I Lost This Item</option>
+            <option value="Found">I Found This Item</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="item-title">Item Name *</label>
+          <input type="text" id="item-title" name="itemTitle" placeholder="e.g., GCTU Student ID Card" required>
+          <small class="error-msg" id="err-title"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="item-category">Category *</label>
+          <select id="item-category" name="itemCategory" required>
+            <option value="">-- Select Category --</option>
+            <option value="ID & Cards">ID &amp; Cards</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Books & Notes">Books &amp; Notes</option>
+            <option value="Bags & Keys">Bags &amp; Keys</option>
+            <option value="Other">Other</option>
+          </select>
+          <small class="error-msg" id="err-category"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="item-location">Campus Location *</label>
+          <input type="text" id="item-location" name="itemLocation" placeholder="e.g., Tesano Main Library, Block B" required>
+          <small class="error-msg" id="err-location"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="item-date">Date Lost / Found *</label>
+          <input type="date" id="item-date" name="itemDate" required>
+          <small class="error-msg" id="err-date"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="item-desc">Description *</label>
+          <textarea id="item-desc" name="itemDesc" rows="3" placeholder="Color, brand, or distinguishing marks..." required></textarea>
+          <small class="error-msg" id="err-desc"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="reporter-name">Your Full Name *</label>
+          <input type="text" id="reporter-name" name="reporterName" placeholder="e.g., Kwame Mensah" required>
+          <small class="error-msg" id="err-name"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="reporter-contact">Phone or GCTU Email *</label>
+          <input type="text" id="reporter-contact" name="reporterContact" placeholder="e.g., 0241234567 or name@live.gctu.edu.gh" required>
+          <small class="error-msg" id="err-contact"></small>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">Submit Report</button>
+        <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+
+  </main>
+
+  <!-- How It Works Section -->
+  <section id="about-section" class="how-it-works">
+    <div class="container">
+      <h2>How Campus Recovery Works</h2>
+      <div class="steps-grid">
+        <article class="step-card">
+          <h3>1. Post a Report</h3>
+          <p>Submit clear details about what you lost or found along with the campus block or hall.</p>
+        </article>
+        <article class="step-card">
+          <h3>2. Search &amp; Match</h3>
+          <p>Filter reports by category or keyword to quickly check if someone has turned in your item.</p>
+        </article>
+        <article class="step-card">
+          <h3>3. Verify &amp; Claim</h3>
+          <p>Contact the reporter or meet at the GCTU Security Post to verify ownership and mark the item returned.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 GCTU Campus Lost &amp; Found Portal | CIIS 371 Internet Technologies &amp; Web Design Capstone</p>
+    </div>
+  </footer>
+
+  <!-- Modal for Claiming / Viewing Contact Details -->
+  <div id="claim-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button type="button" id="close-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      <h3 id="modal-title">Item Contact &amp; Verification</h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="mark-resolved-btn" class="btn-primary">Mark as Claimed / Returned</button>
+        <button type="button" id="cancel-modal-btn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
